@@ -1,0 +1,26 @@
+# Fleet-managed override: resource caps, stable image tags, and discovery labels.
+# Used by on-demand-gatekeeper in fleet mode. Does not change ports, env, or data.
+services:
+  postgres:
+    mem_limit: 384m
+    cpus: 0.4
+    labels: &fleet_labels
+      fleet.managed: "true"
+      fleet.slug: gazi-portfolio
+
+  app:
+    image: gazi-portfolio/app:${FLEET_IMAGE_TAG:-latest}
+    mem_limit: 1024m
+    cpus: 1.0
+    labels: *fleet_labels
+
+  scheduler:
+    image: gazi-portfolio/app:${FLEET_IMAGE_TAG:-latest}
+    mem_limit: 384m
+    cpus: 0.3
+    labels: *fleet_labels
+
+  web:
+    mem_limit: 192m
+    cpus: 0.3
+    labels: *fleet_labels
