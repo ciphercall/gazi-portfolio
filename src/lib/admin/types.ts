@@ -78,6 +78,15 @@ export interface ProjectImageRow {
   height: number;
 }
 
+export const DEMO_ACCESS_VALUES = ["AVAILABLE", "ON_REQUEST"] as const;
+
+export type DemoAccessValue = (typeof DEMO_ACCESS_VALUES)[number];
+
+export const DEMO_ACCESS_LABELS: Record<DemoAccessValue, string> = {
+  AVAILABLE: "Demo available (show credentials)",
+  ON_REQUEST: "On request (show contact notice)",
+};
+
 export interface ProjectRow {
   id: string;
   slug: string;
@@ -89,6 +98,12 @@ export interface ProjectRow {
   year: number | null;
   liveUrl: string | null;
   repoUrl: string | null;
+  fleetSlug: string | null;
+  demoAccess: DemoAccessValue;
+  demoRole: string | null;
+  demoEmail: string | null;
+  demoPassword: string | null;
+  demoNote: string | null;
   techStack: string[];
   coverPath: string | null;
   featured: boolean;
@@ -203,6 +218,12 @@ export interface ProjectInput {
   year: number | null;
   liveUrl: string | null;
   repoUrl: string | null;
+  fleetSlug: string | null;
+  demoAccess: DemoAccessValue;
+  demoRole: string | null;
+  demoEmail: string | null;
+  demoPassword: string | null;
+  demoNote: string | null;
   techStack: string[];
   coverPath: string | null;
   featured: boolean;

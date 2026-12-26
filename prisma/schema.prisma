@@ -20,6 +20,11 @@ enum Role {
   ADMIN
 }
 
+enum DemoAccess {
+  AVAILABLE
+  ON_REQUEST
+}
+
 enum EmploymentType {
   FULL_TIME
   PART_TIME
@@ -208,6 +213,13 @@ model Project {
   order       Int     @default(0)
   isPublished Boolean @default(true)
   shareText   String  @db.Text @default("")
+
+  fleetSlug    String?
+  demoAccess   DemoAccess @default(ON_REQUEST)
+  demoRole     String?
+  demoEmail    String?
+  demoPassword String?
+  demoNote     String? @db.Text
 
   images     ProjectImage[]
   dispatches SocialDispatch[] @relation("ProjectDispatches")
