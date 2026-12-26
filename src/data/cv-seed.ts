@@ -22,6 +22,8 @@
  * ---------------------------------------------------------------------------
  */
 
+import { VPS_NEW_PROJECTS, VPS_PROJECT_OVERRIDES } from "./vps-portfolio-data";
+
 export type SeedEmploymentType = "FULL_TIME" | "PART_TIME";
 
 export interface SeedProfile {
@@ -88,6 +90,14 @@ export interface SeedProject {
   year: number | null;
   liveUrl: string | null;
   repoUrl: string | null;
+  /** Fleet registry slug when this project is deployed on the personal VPS. */
+  fleetSlug?: string | null;
+  /** `AVAILABLE` shows the shared demo credentials; `ON_REQUEST` shows the red contact notice. */
+  demoAccess?: "AVAILABLE" | "ON_REQUEST";
+  demoRole?: string | null;
+  demoEmail?: string | null;
+  demoPassword?: string | null;
+  demoNote?: string | null;
   techStack: string[];
   featured: boolean;
   /** Provenance of this row — helps me keep the seed honest and auditable. */
@@ -391,7 +401,7 @@ export const CERTIFICATIONS: SeedCertification[] = [
 
 /* -------------------------------------------------------------- projects --- */
 
-export const PROJECTS: SeedProject[] = [
+const BASE_PROJECTS: SeedProject[] = [
   {
     slug: "peoples-erp",
     title: "Enterprise ERP & Supply Chain Platform",
@@ -1315,4 +1325,14 @@ export const PROJECTS: SeedProject[] = [
     featured: false,
     source: "fiverr-cv",
   },
+];
+
+export const PROJECTS: SeedProject[] = [
+  ...BASE_PROJECTS.map((project) => {
+    const override = VPS_PROJECT_OVERRIDES[project.slug];
+    return override
+      ? { ...project, ...override, slug: project.slug, source: project.source }
+      : project;
+  }),
+  ...VPS_NEW_PROJECTS,
 ];

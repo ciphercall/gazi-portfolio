@@ -170,7 +170,7 @@ async function seedAppLinks(): Promise<number> {
         platform: item.platform,
         order: index,
       },
-      update: {},
+      update: { href: item.href },
     });
   }
   return APP_LINKS.length;
@@ -286,6 +286,12 @@ async function seedProjects(): Promise<number> {
       year: item.year,
       liveUrl: item.liveUrl,
       repoUrl: item.repoUrl,
+      fleetSlug: item.fleetSlug ?? null,
+      demoAccess: item.demoAccess ?? "ON_REQUEST",
+      demoRole: item.demoRole ?? null,
+      demoEmail: item.demoEmail ?? null,
+      demoPassword: item.demoPassword ?? null,
+      demoNote: item.demoNote ?? null,
       techStack: item.techStack,
       featured: item.featured,
       order: order++,

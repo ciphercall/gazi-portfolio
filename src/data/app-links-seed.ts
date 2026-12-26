@@ -27,7 +27,7 @@ export const APP_LINKS: SeedAppLink[] = [
     slug: "portfolio-android",
     name: "Portfolio for Android",
     tagline: "The portfolio as a native app: career timeline, projects and CV.",
-    href: "https://github.com/ciphercall/rocket-launcher/releases/download/v0.3.0-build103/app-arm64-v8a-release.apk",
+    href: "https://github.com/ciphercall/rocket-launcher/releases/download/v0.3.7-build110/app-arm64-v8a-release.apk",
     platform: "ANDROID",
   },
 ];
