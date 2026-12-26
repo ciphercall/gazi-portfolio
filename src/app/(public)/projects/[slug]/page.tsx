@@ -19,10 +19,13 @@ import { Chip } from "@/components/ui/Chip";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Markdown } from "@/components/site/Markdown";
+import { ProjectDemoAccess } from "@/components/site/ProjectDemoAccess";
 import { ProjectGallery } from "@/components/site/ProjectGallery";
 import { Section } from "@/components/site/Section";
 import { BrandIcon } from "@/components/ui/BrandIcon";
-import { breadcrumbJsonLd, pageMetadata, SITE_NAME } from "@/lib/seo";
+import { contactChannels } from "@/components/site/contact-channels";
+import { EMPTY_HANDLES, contactLinks } from "@/components/site/contact-links";
+import { breadcrumbJsonLd, loadProfileSafe, pageMetadata, SITE_NAME } from "@/lib/seo";
 import { getProjectBySlug, getProjectSummaries } from "@/lib/queries";
 
 /**
@@ -86,6 +89,23 @@ export default async function ProjectDetailPage({
       icon: <CalendarDays className="h-4 w-4" />,
     });
   }
+
+  const profile = await loadProfileSafe();
+  const handles = profile
+    ? {
+        email: profile.email,
+        phone: profile.phone,
+        whatsapp: profile.whatsapp,
+        linkedinUrl: profile.linkedinUrl,
+        githubUrl: profile.githubUrl,
+        facebookUrl: profile.facebookUrl,
+        messengerUsername: profile.messengerUsername,
+        websiteUrl: profile.websiteUrl,
+      }
+    : EMPTY_HANDLES;
+  const channelLabels = contactChannels(contactLinks(handles), handles).map(
+    (channel) => channel.label,
+  );
 
   return (
     <>
@@ -169,6 +189,10 @@ export default async function ProjectDetailPage({
               </ActionLink>
             </div>
           </div>
+        </div>
+
+        <div className="mt-3">
+          <ProjectDemoAccess project={project} channelLabels={channelLabels} />
         </div>
 
         <div className="mt-3 grid gap-3 lg:grid-cols-12 lg:gap-4">

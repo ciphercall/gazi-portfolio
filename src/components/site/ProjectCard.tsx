@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Briefcase, Building2, CalendarDays, Star } from "lucide-react";
+import { ArrowUpRight, Briefcase, Building2, CalendarDays, KeyRound, Star } from "lucide-react";
 
 import { Chip } from "@/components/ui/Chip";
 import { ImageFrame } from "@/components/ui/ImageFrame";
@@ -47,11 +47,18 @@ export function ProjectCard({
       />
 
       <div className="flex flex-1 flex-col p-3.5">
-        {project.featured ? (
-          <div className="mb-3">
-            <Chip tone="violet" icon={<Star className="h-3.5 w-3.5" />}>
-              Featured
-            </Chip>
+        {project.featured || project.demoAccess === "AVAILABLE" ? (
+          <div className="mb-3 flex flex-wrap items-center gap-1.5">
+            {project.featured ? (
+              <Chip tone="violet" icon={<Star className="h-3.5 w-3.5" />}>
+                Featured
+              </Chip>
+            ) : null}
+            {project.demoAccess === "AVAILABLE" ? (
+              <Chip tone="accent" icon={<KeyRound className="h-3.5 w-3.5" />}>
+                Live demo
+              </Chip>
+            ) : null}
           </div>
         ) : null}
 
