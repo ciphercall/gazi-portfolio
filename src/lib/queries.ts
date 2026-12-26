@@ -43,6 +43,12 @@ export interface ProjectDto {
   year: number | null;
   liveUrl: string | null;
   repoUrl: string | null;
+  fleetSlug: string | null;
+  demoAccess: "AVAILABLE" | "ON_REQUEST";
+  demoRole: string | null;
+  demoEmail: string | null;
+  demoPassword: string | null;
+  demoNote: string | null;
   techStack: string[];
   coverPath: string | null;
   featured: boolean;
@@ -169,6 +175,12 @@ function toProjectDto(row: {
   year: number | null;
   liveUrl: string | null;
   repoUrl: string | null;
+  fleetSlug: string | null;
+  demoAccess: "AVAILABLE" | "ON_REQUEST";
+  demoRole: string | null;
+  demoEmail: string | null;
+  demoPassword: string | null;
+  demoNote: string | null;
   techStack: string[];
   coverPath: string | null;
   featured: boolean;
@@ -185,6 +197,12 @@ function toProjectDto(row: {
     year: row.year,
     liveUrl: row.liveUrl,
     repoUrl: row.repoUrl,
+    fleetSlug: row.fleetSlug,
+    demoAccess: row.demoAccess,
+    demoRole: row.demoRole,
+    demoEmail: row.demoEmail,
+    demoPassword: row.demoPassword,
+    demoNote: row.demoNote,
     techStack: row.techStack,
     coverPath: row.coverPath,
     featured: row.featured,
@@ -223,6 +241,12 @@ const PROJECT_SUMMARY_SELECT = {
   year: true,
   liveUrl: true,
   repoUrl: true,
+  fleetSlug: true,
+  demoAccess: true,
+  demoRole: true,
+  demoEmail: true,
+  demoPassword: true,
+  demoNote: true,
   techStack: true,
   coverPath: true,
   featured: true,

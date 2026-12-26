@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { ActionButton, ActionLink } from "@/components/admin/action-button";
 import { ChipInput } from "@/components/admin/chip-input";
-import { TextAreaField, TextField, ToggleField } from "@/components/admin/fields";
+import { SelectField, TextAreaField, TextField, ToggleField } from "@/components/admin/fields";
 import { GalleryEditor } from "@/components/admin/gallery-editor";
 import { GenerateButton } from "@/components/admin/generate-button";
 import { ImagePicker } from "@/components/admin/image-upload";
@@ -23,7 +23,13 @@ import { RunActionButton } from "@/components/admin/row-actions";
 import { useAdminSubmit } from "@/components/admin/use-admin-submit";
 import { deleteProject, saveProject } from "@/lib/admin/actions/projects";
 import { slugify, suggestProjectShareText } from "@/lib/admin/format";
-import type { ProjectImageInput, ProjectInput, ProjectRow } from "@/lib/admin/types";
+import {
+  DEMO_ACCESS_LABELS,
+  DEMO_ACCESS_VALUES,
+  type ProjectImageInput,
+  type ProjectInput,
+  type ProjectRow,
+} from "@/lib/admin/types";
 
 /**
  * Project editor: the long-form one.
@@ -45,6 +51,12 @@ function emptyDraft(order: number): ProjectInput {
     year: null,
     liveUrl: null,
     repoUrl: null,
+    fleetSlug: null,
+    demoAccess: "ON_REQUEST",
+    demoRole: null,
+    demoEmail: null,
+    demoPassword: null,
+    demoNote: null,
     techStack: [],
     coverPath: null,
     featured: false,
@@ -67,6 +79,12 @@ function toDraft(row: ProjectRow): ProjectInput {
     year: row.year,
     liveUrl: row.liveUrl,
     repoUrl: row.repoUrl,
+    fleetSlug: row.fleetSlug,
+    demoAccess: row.demoAccess,
+    demoRole: row.demoRole,
+    demoEmail: row.demoEmail,
+    demoPassword: row.demoPassword,
+    demoNote: row.demoNote,
     techStack: [...row.techStack],
     coverPath: row.coverPath,
     featured: row.featured,
@@ -268,6 +286,66 @@ export function ProjectForm({
                 />
               </FieldGrid>
             </FieldRow>
+          </FieldGrid>
+        </AdminSection>
+
+        <AdminSection
+          title="Demo access"
+          description="What the case-study page shows: shared credentials for a live demo, or the request-a-demo notice."
+        >
+          <FieldGrid>
+            <SelectField
+              label="Demo access"
+              value={draft.demoAccess}
+              onChange={(value) => update("demoAccess", value as ProjectInput["demoAccess"])}
+              options={DEMO_ACCESS_VALUES.map((value) => ({
+                value,
+                label: DEMO_ACCESS_LABELS[value],
+              }))}
+              error={errorFor("demoAccess")}
+              hint="AVAILABLE shows the credentials below; ON_REQUEST shows the red notice linking to /contact."
+            />
+            <TextField
+              label="Fleet slug"
+              value={draft.fleetSlug ?? ""}
+              onChange={(value) => update("fleetSlug", value.length > 0 ? value : null)}
+              error={errorFor("fleetSlug")}
+              mono
+              hint="Registry slug on the VPS fleet — public URL is https://<slug>.ciphercall.dev."
+              placeholder="hrm"
+            />
+            <TextField
+              label="Demo role label"
+              value={draft.demoRole ?? ""}
+              onChange={(value) => update("demoRole", value.length > 0 ? value : null)}
+              error={errorFor("demoRole")}
+              placeholder="Super Admin"
+            />
+            <TextField
+              label="Demo email"
+              value={draft.demoEmail ?? ""}
+              onChange={(value) => update("demoEmail", value.length > 0 ? value : null)}
+              error={errorFor("demoEmail")}
+              mono
+              type="email"
+              placeholder="demo.admin@ciphercall.dev"
+            />
+            <TextField
+              label="Demo password"
+              value={draft.demoPassword ?? ""}
+              onChange={(value) => update("demoPassword", value.length > 0 ? value : null)}
+              error={errorFor("demoPassword")}
+              mono
+              hint="Shown publicly on the case-study page — demo accounts only."
+            />
+            <TextAreaField
+              label="Demo note"
+              value={draft.demoNote ?? ""}
+              onChange={(value) => update("demoNote", value.length > 0 ? value : null)}
+              error={errorFor("demoNote")}
+              rows={3}
+              hint="Optional line under the credentials (seeded demo data, resets, etc.)."
+            />
           </FieldGrid>
         </AdminSection>
 
