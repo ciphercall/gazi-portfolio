@@ -158,6 +158,7 @@ docs/                the guides below
 - [`docs/CV_PDF_PIPELINE.md`](docs/CV_PDF_PIPELINE.md) — how both PDFs are produced and kept current
 - [`docs/SOCIAL_POSTING.md`](docs/SOCIAL_POSTING.md) — what the APIs can and cannot do, and how to connect them
 - [`docs/CAREER_TIMELINE.md`](docs/CAREER_TIMELINE.md) — the canonical eight roles, the overlap rules and how the tenure figure is computed
+- [`docs/PORTFOLIO_CASE_STUDY_PLAYBOOK.md`](docs/PORTFOLIO_CASE_STUDY_PLAYBOOK.md) — AI-agent playbook: deploy a new VPS demo → super-admin credentials → case-study page → mobile/OTA (personal VPS copies only)
 
 ## Recent hardening (latest pass)
 

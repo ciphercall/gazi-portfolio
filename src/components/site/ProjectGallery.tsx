@@ -61,6 +61,7 @@ export function ProjectGallery({ images, projectTitle }: ProjectGalleryProps) {
 
   const triggerRef = useRef<HTMLElement | null>(null);
   const activeThumbRef = useRef<HTMLButtonElement | null>(null);
+  const stripRef = useRef<HTMLUListElement | null>(null);
   const draggedRef = useRef(false);
 
   const safeIndex = Math.min(index, Math.max(count - 1, 0));
@@ -90,10 +91,21 @@ export function ProjectGallery({ images, projectTitle }: ProjectGalleryProps) {
     return () => window.clearInterval(id);
   }, [autoEnabled, count]);
 
+  // Keep the active thumbnail inside the strip by scrolling the strip itself.
+  // `scrollIntoView` would walk up every scrollable ancestor and yank the page
+  // down to the gallery on each autoplay tick.
   useEffect(() => {
-    activeThumbRef.current?.scrollIntoView({
-      block: "nearest",
-      inline: "nearest",
+    const strip = stripRef.current;
+    const thumb = activeThumbRef.current;
+    if (!strip || !thumb) return;
+
+    const stripRect = strip.getBoundingClientRect();
+    const thumbRect = thumb.getBoundingClientRect();
+    const target =
+      strip.scrollLeft + (thumbRect.left - stripRect.left) - (strip.clientWidth - thumbRect.width) / 2;
+
+    strip.scrollTo({
+      left: Math.max(0, target),
       behavior: reduceMotion ? "auto" : "smooth",
     });
   }, [safeIndex, reduceMotion]);
@@ -292,7 +304,10 @@ export function ProjectGallery({ images, projectTitle }: ProjectGalleryProps) {
       </div>
 
       {count > 1 ? (
-        <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]">
+        <ul
+          ref={stripRef}
+          className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin]"
+        >
           {images.map((image, itemIndex) => {
             const isActive = itemIndex === safeIndex;
             const label = `Go to image ${itemIndex + 1} of ${count}: ${captionFor(image, itemIndex)}`;
