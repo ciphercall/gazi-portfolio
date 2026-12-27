@@ -49,6 +49,7 @@ export default async function DesignedCvRenderPage({
       source={source}
       avatarDataUri={avatarDataUri}
       showPhoto={settings.designedPhoto}
+      showHighlights={settings.showHighlights}
     />
   );
 }

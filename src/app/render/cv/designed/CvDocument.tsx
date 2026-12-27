@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
+import { CvBackdrop } from "./CvBackdrop";
 import { CvPaginator } from "./CvPaginator";
-import { formatDateRange, formatMonthYear } from "@/lib/pdf/content";
+import { displayUrl, formatDateRange, formatMonthYear } from "@/lib/pdf/content";
 import type { CvSource } from "@/lib/queries";
 import { headlineRole } from "@/components/site/format";
 
@@ -43,6 +44,40 @@ function initialsOf(name: string): string {
   const first = words[0] ?? "";
   const last = words.length > 1 ? (words[words.length - 1] ?? "") : "";
   return `${first.charAt(0)}${last ? last.charAt(0) : (first.charAt(1) ?? "")}`.toUpperCase() || "·";
+}
+
+function PortfolioHighlights({
+  profile,
+  projectCount,
+  liveDemoCount,
+}: {
+  profile: CvSource["profile"];
+  projectCount: number;
+  liveDemoCount: number;
+}) {
+  const links = [
+    { label: "Portfolio", value: displayUrl(profile.websiteUrl), href: profile.websiteUrl },
+    { label: "GitHub", value: profile.githubUrl ? displayUrl(profile.githubUrl) : "", href: profile.githubUrl },
+    { label: "LinkedIn", value: profile.linkedinUrl ? displayUrl(profile.linkedinUrl) : "", href: profile.linkedinUrl },
+  ].filter((link) => link.value.length > 0);
+  if (!links.length) return null;
+  return (
+    <div className="cv-highlight">
+      <div className="cv-highlight-links">
+        {links.map((link) => (
+          <a key={link.label} className="cv-highlight-link" href={link.href}>
+            <span className="cv-highlight-label">{link.label}</span>
+            <span className="cv-highlight-url">{link.value}</span>
+          </a>
+        ))}
+      </div>
+      <p className="cv-highlight-note">
+        {projectCount} documented projects · {liveDemoCount}{" "}
+        {liveDemoCount === 1 ? "live demo" : "live demos"} with super-admin demo credentials on
+        the case-study pages — open {displayUrl(profile.websiteUrl)} to try them.
+      </p>
+    </div>
+  );
 }
 
 /**
@@ -96,15 +131,21 @@ function HeaderBand({
   profile: CvSource["profile"];
   avatarDataUri: string | null;
 }) {
-  const contacts = [
+  const contacts: { text: string; href?: string; primary?: boolean }[] = [
     { text: profile.location },
     { text: profile.email, href: `mailto:${profile.email}` },
     { text: profile.phone, href: `tel:${profile.phone.replace(/\s+/g, "")}` },
+    { text: displayUrl(profile.websiteUrl), href: profile.websiteUrl, primary: true },
     {
       text: `linkedin.com/in/${lastPathSegment(profile.linkedinUrl)}`,
       href: profile.linkedinUrl,
+      primary: true,
     },
-    { text: `github.com/${lastPathSegment(profile.githubUrl)}`, href: profile.githubUrl },
+    {
+      text: `github.com/${lastPathSegment(profile.githubUrl)}`,
+      href: profile.githubUrl,
+      primary: true,
+    },
   ].filter((contact) => contact.text.length > 0);
 
   return (
@@ -116,7 +157,10 @@ function HeaderBand({
           {profile.subheadline ? <p className="cv-subhead">{profile.subheadline}</p> : null}
           <ul className="cv-contacts">
             {contacts.map((contact) => (
-              <li key={contact.text}>
+              <li
+                key={contact.text}
+                className={contact.primary ? "cv-contact-primary" : undefined}
+              >
                 {contact.href ? <a href={contact.href}>{contact.text}</a> : contact.text}
               </li>
             ))}
@@ -151,12 +195,19 @@ function RunningHead({ profile }: { profile: CvSource["profile"] }) {
 }
 
 function Footer({ profile }: { profile: CvSource["profile"] }) {
+  const footerLinks = [
+    profile.websiteUrl ? displayUrl(profile.websiteUrl) : "",
+    profile.githubUrl ? displayUrl(profile.githubUrl) : "",
+  ].filter((value) => value.length > 0);
   return (
     <footer className="cv-footer" data-cv-footer="">
       <span className="cv-footer-mark" aria-hidden />
       <span>
         {profile.fullName} · {profile.email}
       </span>
+      {footerLinks.length ? (
+        <span className="cv-footer-links">{footerLinks.join(" · ")}</span>
+      ) : null}
       <span className="cv-footer-page" data-cv-page-label="">
         Page 1 / 1
       </span>
@@ -203,14 +254,17 @@ export function CvDocument({
   source,
   avatarDataUri,
   showPhoto,
+  showHighlights,
 }: {
   source: CvSource;
   avatarDataUri: string | null;
   showPhoto: boolean;
+  showHighlights: boolean;
 }) {
   const { profile, experiences, educations, skills, certifications, projects } = source;
   const selectedProjects = projects.filter((project) => project.cvSelected).slice(0, SELECTED_PROJECTS);
   const hiddenProjects = projects.length - selectedProjects.length;
+  const liveDemoCount = selectedProjects.filter((project) => project.liveDemo).length;
   const portrait = showPhoto ? avatarDataUri : null;
 
   return (
@@ -218,6 +272,7 @@ export function CvDocument({
       {/* Rendered once, off-screen, for measurement. The paginator moves these
           nodes into real sheets and then removes this container. */}
       <div className="cv-flow" data-cv-source="" aria-hidden="true">
+        <CvBackdrop />
         <HeaderBand profile={profile} avatarDataUri={portrait} />
         <RunningHead profile={profile} />
 
@@ -228,6 +283,21 @@ export function CvDocument({
           <Block group="profile">
             <p className="cv-summary">{profile.summary}</p>
           </Block>
+
+          {showHighlights ? (
+            <>
+              <Block group="portfolio" title="Portfolio & Live Demos" heading>
+                <SectionHeading title="Portfolio & Live Demos" />
+              </Block>
+              <Block group="portfolio">
+                <PortfolioHighlights
+                  profile={profile}
+                  projectCount={projects.length}
+                  liveDemoCount={liveDemoCount}
+                />
+              </Block>
+            </>
+          ) : null}
 
           {experiences.length ? (
             <>
@@ -333,7 +403,17 @@ export function CvDocument({
                 >
                   {pair.map((project) => (
                     <article className="cv-project" key={project.slug}>
-                      <h3 className="cv-project-title">{project.title}</h3>
+                      <div className="cv-project-head">
+                        <h3 className="cv-project-title">{project.title}</h3>
+                        {project.liveDemo ? (
+                          <span className="cv-project-badge">Live demo</span>
+                        ) : null}
+                      </div>
+                      {project.liveUrl ? (
+                        <a className="cv-project-live" href={project.liveUrl}>
+                          {displayUrl(project.liveUrl)}
+                        </a>
+                      ) : null}
                       {project.summary ? (
                         <p className="cv-project-summary">{project.summary}</p>
                       ) : null}
