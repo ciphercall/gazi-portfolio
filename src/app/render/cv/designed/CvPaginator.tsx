@@ -87,6 +87,7 @@ async function paginate(): Promise<void> {
   const band = source?.querySelector<HTMLElement>("[data-cv-band]");
   const runhead = source?.querySelector<HTMLElement>("[data-cv-runhead]");
   const footer = source?.querySelector<HTMLElement>("[data-cv-footer]");
+  const backdrop = source?.querySelector<HTMLElement>("[data-cv-backdrop]");
 
   if (!doc || !source || !sheets || !flowBody || !band || !runhead || !footer) {
     throw new Error("CV print surface is missing its measurement scaffolding.");
@@ -216,6 +217,7 @@ async function paginate(): Promise<void> {
   pages.forEach((plan, pageIndex) => {
     const page = document.createElement("article");
     page.className = "cv-page";
+    if (backdrop) page.appendChild(backdrop.cloneNode(true));
     const header = pageIndex === 0 ? band : runhead;
     page.appendChild(header.cloneNode(true));
 

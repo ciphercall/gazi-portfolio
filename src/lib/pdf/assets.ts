@@ -247,6 +247,7 @@ async function produce(
     buffer = await renderAtsCv(source, {
       includePhoto: settings.atsPhoto,
       photoDataUri,
+      showHighlights: settings.showHighlights,
     });
   }
   if (buffer.byteLength === 0) {

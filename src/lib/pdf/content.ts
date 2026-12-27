@@ -34,8 +34,9 @@ export type CvSectionHeading = (typeof ATS_SECTION_ORDER)[number];
  *   meta   — the facts that qualify a title: company, dates, issuer, location
  *   body   — running text: summary, education details, skill groups, technologies
  *   bullet — one fact on one line, prefixed with a plain hyphen
+ *   link   — a URL or live-demo note (still plain text, just accented)
  */
-export type CvLineKind = "title" | "meta" | "body" | "bullet";
+export type CvLineKind = "title" | "meta" | "body" | "bullet" | "link";
 
 export interface CvTextLine {
   kind: CvLineKind;
@@ -47,11 +48,21 @@ export interface CvTextSection {
   lines: CvTextLine[];
 }
 
+export interface CvTextHighlights {
+  portfolio: string | null;
+  github: string | null;
+  linkedin: string | null;
+  projectCount: number;
+  liveDemoCount: number;
+}
+
 export interface CvTextDocument {
   name: string;
   headline: string;
   /** One contact fact per entry, in the order they should be read. */
   contacts: string[];
+  /** Headline links + counts the highlight panel prints (null when unset). */
+  highlights: CvTextHighlights;
   /** Only the sections that carry content, always in `ATS_SECTION_ORDER`. */
   sections: CvTextSection[];
 }
@@ -97,7 +108,7 @@ export function formatDateRange(
 }
 
 /** Contact URLs read better to a parser as `linkedin.com/in/x` than as `https://…`. */
-function displayUrl(url: string): string {
+export function displayUrl(url: string): string {
   return url.replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/+$/, "");
 }
 
@@ -231,6 +242,9 @@ export function buildAtsDocument(source: CvSource): CvTextDocument {
     if (qualifiers.length) {
       projectLines.push({ kind: "meta", text: qualifiers.join(", ") });
     }
+    if (project.liveUrl?.trim()) {
+      projectLines.push({ kind: "link", text: `Live: ${displayUrl(project.liveUrl.trim())}` });
+    }
     if (project.summary.trim()) {
       projectLines.push({ kind: "body", text: project.summary.trim() });
     }
@@ -239,9 +253,15 @@ export function buildAtsDocument(source: CvSource): CvTextDocument {
     }
   }
   if (projectLines.length) {
+    if (profile.websiteUrl.trim() && selectedProjects.some((project) => project.liveDemo)) {
+      projectLines.push({
+        kind: "link",
+        text: `Live demos with super-admin demo credentials on the case-study pages: ${displayUrl(profile.websiteUrl.trim())}`,
+      });
+    }
     if (profile.websiteUrl.trim()) {
       projectLines.push({
-        kind: "body",
+        kind: "link",
         text: `Full portfolio and case studies: ${displayUrl(profile.websiteUrl.trim())}`,
       });
     }
@@ -259,6 +279,14 @@ export function buildAtsDocument(source: CvSource): CvTextDocument {
       profile.githubUrl ? displayUrl(profile.githubUrl) : null,
       profile.websiteUrl ? displayUrl(profile.websiteUrl) : null,
     ]),
+    highlights: {
+      portfolio: profile.websiteUrl ? displayUrl(profile.websiteUrl) : null,
+      github: profile.githubUrl ? displayUrl(profile.githubUrl) : null,
+      linkedin: profile.linkedinUrl ? displayUrl(profile.linkedinUrl) : null,
+      projectCount: source.projects.length,
+      liveDemoCount: source.projects.filter((project) => project.cvSelected && project.liveDemo)
+        .length,
+    },
     sections,
   };
 }
