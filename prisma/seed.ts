@@ -110,6 +110,7 @@ async function seedProfile(): Promise<void> {
     messengerUsername: PROFILE.messengerUsername,
     seoTitle: PROFILE.seoTitle,
     seoDescription: PROFILE.seoDescription,
+    websiteUrl: PROFILE.websiteUrl,
   };
 
   await prisma.profile.upsert({
@@ -292,6 +293,7 @@ async function seedProjects(): Promise<number> {
       demoEmail: item.demoEmail ?? null,
       demoPassword: item.demoPassword ?? null,
       demoNote: item.demoNote ?? null,
+      cvSelected: item.cvSelected ?? false,
       techStack: item.techStack,
       featured: item.featured,
       order: order++,

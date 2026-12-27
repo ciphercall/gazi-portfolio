@@ -209,7 +209,7 @@ export function CvDocument({
   showPhoto: boolean;
 }) {
   const { profile, experiences, educations, skills, certifications, projects } = source;
-  const selectedProjects = projects.slice(0, SELECTED_PROJECTS);
+  const selectedProjects = projects.filter((project) => project.cvSelected).slice(0, SELECTED_PROJECTS);
   const hiddenProjects = projects.length - selectedProjects.length;
   const portrait = showPhoto ? avatarDataUri : null;
 

@@ -220,7 +220,8 @@ export function buildAtsDocument(source: CvSource): CvTextDocument {
   /* ------------------------------------------------------------------ projects --- */
 
   const projectLines: CvTextLine[] = [];
-  for (const project of source.projects) {
+  const selectedProjects = source.projects.filter((project) => project.cvSelected);
+  for (const project of selectedProjects) {
     projectLines.push({ kind: "title", text: project.title });
     const qualifiers = nonEmpty([
       project.role,
@@ -238,6 +239,12 @@ export function buildAtsDocument(source: CvSource): CvTextDocument {
     }
   }
   if (projectLines.length) {
+    if (profile.websiteUrl.trim()) {
+      projectLines.push({
+        kind: "body",
+        text: `Full portfolio and case studies: ${displayUrl(profile.websiteUrl.trim())}`,
+      });
+    }
     sections.push({ heading: "Projects", lines: projectLines });
   }
 

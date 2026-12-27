@@ -104,6 +104,7 @@ function fixtureSource(): CvSource {
       techStack: project.techStack,
       coverPath: null,
       featured: project.featured,
+      cvSelected: project.cvSelected ?? false,
       linkedinUrl: null,
       images: [],
     })),
@@ -265,6 +266,21 @@ describe("ATS CV PDF", () => {
       expect(pdf.text).toContain(certification.name);
       expect(pdf.text).toContain(certification.issuer);
     }
+  });
+
+  it("prints only the curated projects and links the full portfolio", async () => {
+    const pdf = await rendered();
+    const selected = PROJECTS.filter((project) => project.cvSelected);
+    expect(selected.length).toBeGreaterThan(0);
+    for (const project of selected) {
+      expect(pdf.text, `selected project "${project.title}"`).toContain(project.title);
+    }
+    const hidden = PROJECTS.find((project) => !project.cvSelected);
+    if (hidden) {
+      expect(pdf.text, `non-selected project "${hidden.title}"`).not.toContain(hidden.title);
+    }
+    expect(pdf.text).toContain("Full portfolio and case studies:");
+    expect(pdf.text).toContain("gazimonir.example");
   });
 
   it("sets the document title and author", async () => {
