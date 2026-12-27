@@ -8,14 +8,16 @@ Two CVs ship from the same content. They are different documents, not one docume
 
 ### Designed — `/api/cv/designed`
 
-The site's own design language, printed to A4 by headless Chromium.
+The site's own design language, printed to A4 by headless Chromium — a light, printer-friendly sheet.
 
 - Source: `src/app/render/cv/designed/page.tsx` + `CvDocument.tsx` + `CvPaginator.tsx` + `print.css`
 - Renderer: `src/lib/pdf/designed.ts` using `playwright-core` against the system Chromium
   (`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, default `/usr/bin/chromium-browser`)
 - Chromium launch flags include `--no-sandbox` and `--disable-dev-shm-usage`, which are required
   in a container; the renderer only ever loads this project's own markup
-- Uses the Midnight Aurora palette, so the PDF and the site are visibly the same product
+- Light, printer-friendly design: white paper, dark ink, pale tinted cards and faint outline-only
+  industry glyph shapes borrowed from the site's living background (`CvBackdrop.tsx`,
+  `src/lib/background/glyph-shapes.ts`), so the PDF reads cleanly on a black-and-white printer
 
 **Pagination is measured, not guessed.** The route renders every block once, off-screen, at the
 real 182 mm body width. `CvPaginator.tsx` measures each block, packs it into an A4 sheet without
@@ -23,7 +25,8 @@ splitting it, keeps a section heading with the entry that follows it, adds a "�
 when a section runs overleaf, and distributes each sheet's leftover height into the gaps between
 blocks instead of leaving one dead band above the footer. It then sets `data-cv-ready` on `<html>`,
 and `renderDesignedCv()` waits for that flag before printing — a pagination failure fails the
-render rather than shipping a half-empty PDF.
+render rather than shipping a half-empty PDF. The decorative backdrop template is cloned into
+every sheet, so the faint glyphs repeat across pages without touching block measurement.
 
 **Portrait.** `src/lib/pdf/avatar.ts` reads `profile.avatarPath` from the media volume, crops it to a
 square with `sharp`, and inlines it as a JPEG data URI. It has to be inlined: nginx serves `/media/*`,
@@ -44,17 +47,22 @@ A deliberately plain document, and the one that matters to an applicant-tracking
     `Skills`, `Certifications`, `Projects`
   - dates as `Month YYYY`, positions and companies on their own lines
   - plain hyphen bullets, one fact per line, no page numbers, no running heads
+- Refined visual hierarchy that stays ATS-safe: larger name with an accent rule, coloured section
+  headings with thin vector rules, a pale "Portfolio & Live Demos" callout with the portfolio,
+  GitHub and LinkedIn links plus the live-demo note. All decoration is vector rectangles, never
+  images, so the extracted text layer is unchanged; the callout is controlled by `cv.showHighlights`.
 - When the photo is enabled it is one `Image` beside the identity block — never inside the text
   flow — so the reading order of the text layer is unchanged.
 
 ## Document settings
 
-Two keys in `app_settings`, edited on `/admin/cv`:
+Three keys in `app_settings`, edited on `/admin/cv`:
 
 | Key | Default | Effect |
 |-----|---------|--------|
 | `cv.designed.includePhoto` | `true` | Prints the portrait in the designed header band |
 | `cv.ats.includePhoto` | `false` | Prints the portrait beside the ATS header |
+| `cv.showHighlights` | `true` | Prints the Portfolio & Live Demos highlight block (portfolio/GitHub/LinkedIn links + live-demo note) at the top of both CVs |
 
 They are read by `src/lib/settings.ts` (`getCvSettings()`), and `getCvSourceHash()` hashes them
 alongside the content — so flipping a switch changes the fingerprint, and the existing automatic

@@ -105,6 +105,7 @@ function fixtureSource(): CvSource {
       coverPath: null,
       featured: project.featured,
       cvSelected: project.cvSelected ?? false,
+      liveDemo: (project.demoAccess ?? "ON_REQUEST") === "AVAILABLE",
       linkedinUrl: null,
       images: [],
     })),
@@ -280,6 +281,25 @@ describe("ATS CV PDF", () => {
       expect(pdf.text, `non-selected project "${hidden.title}"`).not.toContain(hidden.title);
     }
     expect(pdf.text).toContain("Full portfolio and case studies:");
+    expect(pdf.text).toContain("gazimonir.example");
+  });
+
+  it("highlights the portfolio, GitHub and LinkedIn links without leaking demo credentials", async () => {
+    const pdf = await rendered();
+    expect(pdf.text).toContain("linkedin.com/in/ciphercall");
+    expect(pdf.text).toContain("github.com/ciphercall");
+    expect(pdf.text).toContain("gazimonir.example");
+    expect(pdf.text).toContain("PORTFOLIO & LIVE DEMOS");
+    expect(pdf.text).toContain("super-admin demo credentials on the case-study pages");
+    expect(pdf.text).not.toContain("gazi-apu-12a16ba6");
+    expect(pdf.text).not.toContain("Demo@12345");
+    expect(pdf.text).not.toContain("demo.admin@transport.local");
+  });
+
+  it("can hide the highlight panel but keeps the links in the contacts", async () => {
+    const pdf = await extract(await renderAtsCv(fixtureSource(), { showHighlights: false }));
+    expect(pdf.text).not.toContain("PORTFOLIO & LIVE DEMOS");
+    expect(pdf.text).toContain("github.com/ciphercall");
     expect(pdf.text).toContain("gazimonir.example");
   });
 

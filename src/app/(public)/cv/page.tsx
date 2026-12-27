@@ -24,8 +24,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Download the CV",
   description:
-    "Two versions of Gazi Monir-Uz-Zaman's CV: a designed colour PDF for people, " +
-    "and a plain ATS-friendly PDF that applicant tracking systems can read.",
+    "Two versions of Gazi Monir-Uz-Zaman's CV: a light, printer-friendly designed PDF for people, " +
+    "and a refined ATS-friendly PDF that applicant tracking systems can read.",
 };
 
 const DESIGNED_URL = `/api/cv/${CV_SLUGS.CV_DESIGNED}`;
@@ -41,12 +41,12 @@ function formatBytes(bytes: number): string | null {
 
 const FEATURES = {
   designed: [
-    "Colour A4 sheets, measured so each page is filled — no stranded blocks or dead space",
-    "Header band carrying the same portrait the site and the app show",
+    "Light, printer-friendly A4 sheets with crisp typography and pale tech shapes — each page is filled, never stranded",
+    "Header band carrying the portrait, with portfolio, GitHub and LinkedIn links highlighted up top",
     "Every regeneration prints the current site content",
   ],
   ats: [
-    "One column, no tables, no graphics",
+    "One column, no tables, no images — refined hierarchy that still parses cleanly",
     "Real selectable text with conventional section headings",
     "Dates as Month YYYY — exactly what a parser looks for",
   ],
@@ -193,7 +193,7 @@ export default async function CvDownloadPage() {
             icon={<Sparkles className="size-5 text-teal" />}
             eyebrow="For people"
             title="Designed edition"
-            body="A colour A4 document with a header band, a work timeline and a skill matrix — the version that looks like someone cared."
+            body="A light, printer-friendly A4 document with a header band, a work timeline, a skill matrix and highlighted portfolio/GitHub links — made to look sharp on screen and on a black-and-white printer."
             features={FEATURES.designed}
             href={DESIGNED_URL}
             sizeHint={sizeHints.designed}
@@ -203,7 +203,7 @@ export default async function CvDownloadPage() {
             icon={<ScanText className="size-5 text-cyan" />}
             eyebrow="For machines"
             title="ATS-friendly edition"
-            body="Deliberately plain: one column, no tables, no graphics. Its beauty is that an applicant tracking system can read every line of it."
+            body="Refined but deliberately simple: one column, no tables, no images. Clean hierarchy and a portfolio highlight, while an applicant tracking system can still read every line."
             features={[
               ...FEATURES.ats,
               atsPhoto

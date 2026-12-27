@@ -18,6 +18,7 @@ export const dynamic = "force-dynamic";
 function lineClass(kind: string): string {
   if (kind === "title") return "font-semibold";
   if (kind === "bullet") return "pl-4 text-muted";
+  if (kind === "link") return "text-teal";
   if (kind === "meta") return "text-muted";
   return "";
 }
