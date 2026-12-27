@@ -721,4 +721,99 @@ Laravel 13, PHP 8.5, PostgreSQL, Inertia v2, React 18, Vite 6, Sanctum, Docker, 
     featured: false,
     source: "fiverr-cv",
   },
+  {
+    slug: "transport",
+    title: "Transport Management ERP",
+    summary:
+      "A full transport-operations ERP — fleet register, trip sheets, fuel issues, workshop maintenance, parts stock and GPS dashboards — wired into the group's HRM and supply-chain systems.",
+    body: `## Overview
+
+Transport Management ERP runs the day-to-day operations of a large poultry-logistics
+fleet: vehicles, drivers, trips, fuel, workshop maintenance, parts and vehicle stores — all
+in one system rather than spread across registers and spreadsheets. It pairs a Laravel 10
+REST API with a React + Vite SPA and connects to the group's HRM and Supply Chain systems.
+
+## The challenge
+
+Fleet operations touch almost every other part of the business. Fuel is issued from
+central stores, parts move between vehicles and warehouses, workshop jobs depend on
+requests and approvals, and every challan is part of the audit trail. HRM holds the
+employee master and SCM holds item stock, so the transport system has to stay in sync
+with both while remaining fast and easy for depot staff to use.
+
+## The solution
+
+- **Laravel 10 REST API** behind JWT authentication, with a granular role-permission
+  model (roles, permissions, user-role links) plus super-admin and admin flags for full
+  access.
+- **React SPA** built with Vite, Redux Toolkit and service modules per domain, served
+  same-origin through an nginx edge that proxies /api to PHP-FPM.
+- **Integrations** — HRM employee sync and SCM sector-stock/catalog sync run over
+  guarded HTTPS endpoints with feature flags and timeouts, so the transport system can
+  run standalone in demo mode.
+- **Print-ready documents** — trip sheets, maintenance tables and challans render with
+  letterheads and PDF export.
+
+## Key features
+
+- Vehicle register, trip entries and vehicle-wise trip reports
+- Fuel issues tied to vehicles and stock movements
+- Maintenance requests → jobs → parts consumption in a workshop workflow
+- Vehicle item movements and vehicle/wearhouse stock
+- Feed stock adjustments and feed transfers with printable challans
+- GPS dashboard with live vehicle tracking (credentials stay on the server)
+- Maintenance, issue-type and consolidated reporting suite
+- Role-based menu and permissions per user
+
+## Technical highlights
+
+- Clean service layer between controllers and models; heavy reports live in dedicated
+  services so they stay testable.
+- JSONB-safe schema evolution on PostgreSQL for movement payloads and issue types.
+- Consistent version.json build manifest emitted at Vite build time.
+- Dockerised app/web images on the personal VPS fleet, shared PostgreSQL, with a seeded
+  demo super-admin.
+
+## Challenges & how they were solved
+
+- **Cross-system stock consistency** — every SCM interaction is encapsulated in a single
+  service with explicit endpoint configuration, so a missing integration token degrades
+  gracefully instead of blocking depot work.
+- **Printable audit trail** — print templates share a common header/letterhead component
+  so challans and reports look identical across modules.
+- **Production to generalized demo** — production domains and hard-coded origins were
+  replaced with a same-origin API base and neutral branding so the system deploys cleanly
+  at transport.ciphercall.dev.
+
+## Stack & integrations
+
+Laravel 10, PHP 8.3, PostgreSQL, JWT (tymon/jwt-auth), React 18, Vite, Redux Toolkit,
+Tailwind CSS, React Hook Form + Zod, @react-pdf/renderer, ApexCharts, FullCalendar,
+Docker, nginx. Integrates with HRM (employee sync) and SCM (sector stock / catalog).`,
+    role: "Full-Stack Developer",
+    client: "Peoples Poultry & Hatchery Ltd.",
+    year: 2026,
+    liveUrl: "https://transport.ciphercall.dev",
+    fleetSlug: "transport",
+    demoAccess: "AVAILABLE",
+    demoRole: "Super Admin",
+    demoEmail: "demo.admin@transport.local",
+    demoPassword: "Demo@12345",
+    demoNote:
+      "Super-admin access on the live Transport ERP demo — vehicles, trips, workshop and stock data are pre-seeded.",
+    repoUrl: null,
+    techStack: [
+      "Laravel 10",
+      "PHP 8.3",
+      "PostgreSQL",
+      "JWT",
+      "React",
+      "Vite",
+      "Redux Toolkit",
+      "Tailwind CSS",
+      "Docker",
+    ],
+    featured: false,
+    source: "fiverr-cv",
+  },
 ];
