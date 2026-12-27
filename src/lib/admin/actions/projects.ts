@@ -87,6 +87,7 @@ export async function saveProject(
     demoEmail: data.demoEmail,
     demoPassword: data.demoPassword,
     demoNote: data.demoNote,
+    cvSelected: data.cvSelected,
     techStack: data.techStack,
     coverPath: data.coverPath,
     featured: data.featured,

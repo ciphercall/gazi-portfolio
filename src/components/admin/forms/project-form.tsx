@@ -60,6 +60,7 @@ function emptyDraft(order: number): ProjectInput {
     techStack: [],
     coverPath: null,
     featured: false,
+    cvSelected: false,
     order,
     isPublished: true,
     shareText: "",
@@ -88,6 +89,7 @@ function toDraft(row: ProjectRow): ProjectInput {
     techStack: [...row.techStack],
     coverPath: row.coverPath,
     featured: row.featured,
+    cvSelected: row.cvSelected,
     order: row.order,
     isPublished: row.isPublished,
     shareText: row.shareText,
@@ -405,7 +407,7 @@ export function ProjectForm({
               hint="Lower numbers appear first."
             />
             <FieldRow>
-              <FieldGrid columns={2}>
+              <FieldGrid columns={3}>
                 <ToggleField
                   label="Featured"
                   hint="Featured projects are shown first and marked on the grid."
@@ -421,6 +423,14 @@ export function ProjectForm({
                   onChange={(checked) => update("isPublished", checked)}
                   onLabel="Live"
                   offLabel="Draft"
+                />
+                <ToggleField
+                  label="Show on CV / resume"
+                  hint="Selected projects (up to 8) appear in the Selected Projects section of both CV PDFs."
+                  checked={draft.cvSelected}
+                  onChange={(checked) => update("cvSelected", checked)}
+                  onLabel="On CV"
+                  offLabel="Hidden"
                 />
               </FieldGrid>
             </FieldRow>

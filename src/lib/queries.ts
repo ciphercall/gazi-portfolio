@@ -52,6 +52,7 @@ export interface ProjectDto {
   techStack: string[];
   coverPath: string | null;
   featured: boolean;
+  cvSelected: boolean;
   /** Permalink of the most recent published LinkedIn post about this project. */
   linkedinUrl: string | null;
   images: ProjectImageDto[];
@@ -184,6 +185,7 @@ function toProjectDto(row: {
   techStack: string[];
   coverPath: string | null;
   featured: boolean;
+  cvSelected: boolean;
   images: { path: string; alt: string; caption: string | null; width: number; height: number }[];
   dispatches?: { permalink: string | null }[];
 }): ProjectDto {
@@ -206,6 +208,7 @@ function toProjectDto(row: {
     techStack: row.techStack,
     coverPath: row.coverPath,
     featured: row.featured,
+    cvSelected: row.cvSelected,
     linkedinUrl: row.dispatches?.[0]?.permalink ?? null,
     images: row.images.map((image) => ({
       path: image.path,
@@ -250,6 +253,7 @@ const PROJECT_SUMMARY_SELECT = {
   techStack: true,
   coverPath: true,
   featured: true,
+  cvSelected: true,
   images: {
     orderBy: { order: "asc" },
     select: { path: true, alt: true, caption: true, width: true, height: true },
@@ -334,6 +338,19 @@ export async function getSkillsGrouped(): Promise<{ category: string; items: str
 
 /* ------------------------------------------------------------------ CV --- */
 
+/** The project fields both CV variants may print — credentials and URLs stay out of the source hash. */
+export interface CvProject {
+  slug: string;
+  title: string;
+  summary: string;
+  role: string | null;
+  client: string | null;
+  year: number | null;
+  techStack: string[];
+  featured: boolean;
+  cvSelected: boolean;
+}
+
 export interface CvSource {
   profile: {
     fullName: string;
@@ -362,7 +379,7 @@ export interface CvSource {
   }[];
   skills: { category: string; items: string[] }[];
   certifications: { name: string; issuer: string; issuedOn: string | null; url: string | null }[];
-  projects: ProjectDto[];
+  projects: CvProject[];
 }
 
 /**
@@ -416,7 +433,19 @@ export async function getCvSource(): Promise<CvSource> {
       issuedOn: row.issuedOn ? row.issuedOn.toISOString().slice(0, 10) : null,
       url: row.url,
     })),
-    projects,
+    projects: [...projects]
+      .sort((a, b) => Number(b.cvSelected) - Number(a.cvSelected))
+      .map((project) => ({
+        slug: project.slug,
+        title: project.title,
+        summary: project.summary,
+        role: project.role,
+        client: project.client,
+        year: project.year,
+        techStack: project.techStack,
+        featured: project.featured,
+        cvSelected: project.cvSelected,
+      })),
   };
 }
 
