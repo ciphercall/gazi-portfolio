@@ -16,6 +16,7 @@ export type VpsProjectOverride = Partial<Omit<SeedProject, "slug" | "source">>;
 
 export const VPS_PROJECT_OVERRIDES: Record<string, VpsProjectOverride> = {
   "peoples-erp": {
+    cvSelected: true,
     fleetSlug: "hrm",
     liveUrl: "https://hrm.ciphercall.dev",
     demoAccess: "AVAILABLE",
@@ -69,6 +70,7 @@ Laravel, React, PostgreSQL/MySQL, Docker, JWT, spatie/laravel-permission, ZKTeco
   },
 
   "pphl-supply-chain": {
+    cvSelected: true,
     fleetSlug: "scm",
     liveUrl: "https://scm.ciphercall.dev",
     demoAccess: "AVAILABLE",
@@ -332,6 +334,7 @@ Laravel, PostgreSQL, Next.js, React, Node.js, Docker, nginx, SSLCommerz (sandbox
   },
 
   "ai-invoice-po": {
+    cvSelected: true,
     fleetSlug: "ai-invoice",
     liveUrl: "https://invoice.ciphercall.dev",
     demoAccess: "AVAILABLE",
@@ -439,6 +442,7 @@ Laravel, PHP, MySQL, Blade, JavaScript, Docker, nginx.`,
   },
 
   "hms-hospital": {
+    cvSelected: true,
     fleetSlug: "hms-hospital",
     liveUrl: "https://hms-hospital.ciphercall.dev",
     demoAccess: "AVAILABLE",
@@ -492,6 +496,7 @@ Laravel 12, PHP 8.3, MySQL, Vite, Tailwind CSS, Alpine.js, OpenAI, Agora, Docker
   },
 
   "scada-ems": {
+    cvSelected: true,
     fleetSlug: "scada-ems",
     liveUrl: "https://scada-ems.ciphercall.dev",
     demoAccess: "AVAILABLE",
@@ -601,6 +606,7 @@ React 19, Vite, Tailwind CSS, Node.js, Express 5, MongoDB (Mongoose), JWT, pdf-l
 export const VPS_NEW_PROJECTS: SeedProject[] = [
   {
     slug: "weighhub",
+    cvSelected: true,
     title: "WeighHub — Weighbridge & Weight-Scale Platform",
     summary:
       "A weighbridge and weight-scale management web application — gross/tare/net weighments, camera-assisted weighing photos, sectors, dealers, stock adjustments and printable slips — live on the VPS.",
@@ -662,6 +668,7 @@ Laravel 13, PHP 8.5, PostgreSQL, tymon/jwt-auth, dompdf, intervention/image, Bla
   },
   {
     slug: "khamari",
+    cvSelected: true,
     title: "Khamari — Farm Management Platform",
     summary:
       "A mobile-first farm management web application covering farms, sheds, batches, mortality, stock, purchases, sales, finance, payroll and bird collections — built with Laravel 13, Inertia and React, and live on the VPS.",
@@ -707,7 +714,7 @@ Supervisors enter farm events from a phone-friendly interface, owners see consol
 
 Laravel 13, PHP 8.5, PostgreSQL, Inertia v2, React 18, Vite 6, Sanctum, Docker, nginx.`,
     role: "Full-Stack Developer",
-    client: null,
+    client: "People's Poultry & Hatchery Limited",
     year: 2026,
     liveUrl: "https://khamari.ciphercall.dev",
     repoUrl: "https://github.com/ciphercall/khamari",
@@ -723,6 +730,7 @@ Laravel 13, PHP 8.5, PostgreSQL, Inertia v2, React 18, Vite 6, Sanctum, Docker, 
   },
   {
     slug: "transport",
+    cvSelected: true,
     title: "Transport Management ERP",
     summary:
       "A full transport-operations ERP — fleet register, trip sheets, fuel issues, workshop maintenance, parts stock and GPS dashboards — wired into the group's HRM and supply-chain systems.",
@@ -791,7 +799,7 @@ Laravel 10, PHP 8.3, PostgreSQL, JWT (tymon/jwt-auth), React 18, Vite, Redux Too
 Tailwind CSS, React Hook Form + Zod, @react-pdf/renderer, ApexCharts, FullCalendar,
 Docker, nginx. Integrates with HRM (employee sync) and SCM (sector stock / catalog).`,
     role: "Full-Stack Developer",
-    client: "Peoples Poultry & Hatchery Ltd.",
+    client: "People's Poultry & Hatchery Limited",
     year: 2026,
     liveUrl: "https://transport.ciphercall.dev",
     fleetSlug: "transport",

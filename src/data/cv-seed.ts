@@ -39,6 +39,7 @@ export interface SeedProfile {
   githubUrl: string;
   facebookUrl: string;
   messengerUsername: string;
+  websiteUrl: string;
   seoTitle: string;
   seoDescription: string;
 }
@@ -100,6 +101,8 @@ export interface SeedProject {
   demoNote?: string | null;
   techStack: string[];
   featured: boolean;
+  /** Curated into the Selected Projects section of both CV PDFs. */
+  cvSelected?: boolean;
   /** Provenance of this row — helps me keep the seed honest and auditable. */
   source: "pdf" | "fiverr-cv";
 }
@@ -116,19 +119,20 @@ export const PROFILE: SeedProfile = {
   // from headline-based recruiter search. Engineer leads because that is the work
   // the marketplaces sell.
   headline:
-    "Senior Full-Stack Software Engineer (9+ Yrs) · Project Manager | PHP/Laravel · React/Next.js · Node.js · PostgreSQL · Docker | Shipping Production SaaS & Enterprise Apps",
+    "Senior Full-Stack Software Engineer (9.5+ Yrs) · Project Manager | PHP/Laravel · React/Next.js · Node.js · PostgreSQL · Docker | Shipping Production SaaS & Enterprise Apps",
   subheadline:
-    "9+ years building web, mobile and industrial systems — ERP, HRM, supply chain, e-commerce and SCADA.",
+    "9.5+ years building web, mobile and industrial systems — ERP, HRM, supply chain, transport, e-commerce and SCADA.",
   // The PDF's "About Me" is a generic 2017-era objective statement ("Seeking a
   // challenging position in the IT Sector..."). The fiverr-cv ABOUT is the same
   // person writing about himself today, so that is what the site uses.
   summary:
-    "Senior full-stack software engineer with 9+ years of experience building web and mobile applications " +
-    "for businesses. I specialize in Laravel & PHP (bug fixes, APIs, e-commerce, ERP modules), React " +
-    "(admin dashboards, SPAs, frontend integration), Flutter (Android apps with Laravel/REST backends), " +
-    "and Node.js (REST APIs and real-time features). I have delivered production systems including " +
-    "multi-vendor e-commerce, food delivery platforms, inventory/ERP tools, live chat (WebRTC), and " +
-    "enterprise HRM & supply chain software. I deliver clean maintainable code, fast replies, clear " +
+    "Senior full-stack software engineer with 9.5+ years of experience building web and mobile applications " +
+    "for businesses. I specialize in Laravel & PHP (APIs, e-commerce, ERP modules), React (admin dashboards, " +
+    "SPAs, frontend integration), Flutter (Android apps with Laravel/REST backends), and Node.js (REST APIs " +
+    "and real-time features). I have delivered production systems including enterprise HRM, supply chain and " +
+    "transport ERP platforms, hospital management, industrial SCADA/BMS dashboards, AI invoice matching, " +
+    "multi-vendor e-commerce, food delivery, inventory/ERP tools, live chat (WebRTC), and containerised Docker " +
+    "deployments with live demos on a personal VPS. I deliver clean maintainable code, fast replies, clear " +
     "updates, and on-time delivery.",
   location: "Dhaka, Bangladesh",
   email: "ciphercall@gmail.com",
@@ -138,10 +142,11 @@ export const PROFILE: SeedProfile = {
   githubUrl: "https://github.com/ciphercall",
   facebookUrl: "https://facebook.com/apufirestl",
   messengerUsername: "apufirestl",
+  websiteUrl: "https://gazi.ciphercall.dev",
   seoTitle: "Gazi Monir-Uz-Zaman — Senior Full-Stack Software Engineer",
   seoDescription:
     "Portfolio of Gazi Monir-Uz-Zaman, senior full-stack software engineer: Laravel, React, Next.js, Node.js and PostgreSQL. " +
-    "9+ years delivering ERP, HRM, supply-chain, e-commerce and industrial SCADA systems.",
+    "9.5+ years delivering ERP, HRM, supply-chain, transport, hospital, e-commerce and industrial SCADA/BMS systems.",
 };
 
 /* ------------------------------------------------------------ experience --- */

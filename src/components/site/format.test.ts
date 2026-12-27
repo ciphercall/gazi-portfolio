@@ -23,7 +23,7 @@ describe("headlineShort", () => {
     // The long title exists for LinkedIn/SEO parity; layouts must never render it whole.
     expect(PROFILE.headline).toContain(" | ");
     expect(headlineShort(PROFILE.headline)).toBe(
-      "Senior Full-Stack Software Engineer (9+ Yrs) · Project Manager",
+      "Senior Full-Stack Software Engineer (9.5+ Yrs) · Project Manager",
     );
     expect(headlineShort(PROFILE.headline).length).toBeLessThan(PROFILE.headline.length);
   });
@@ -41,6 +41,6 @@ describe("headlineRole", () => {
   });
 
   it("keeps the CV running head short enough to sit beside the name", () => {
-    expect(headlineRole(PROFILE.headline)).toBe("Senior Full-Stack Software Engineer (9+ Yrs)");
+    expect(headlineRole(PROFILE.headline)).toBe("Senior Full-Stack Software Engineer (9.5+ Yrs)");
   });
 });
