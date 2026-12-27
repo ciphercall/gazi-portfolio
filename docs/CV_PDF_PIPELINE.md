@@ -104,6 +104,10 @@ left in place, and the next save retries.
 `/admin/cv` shows both variants with their timestamp, size, stored hash and whether the cache is
 currently stale, plus a **Regenerate now** button that forces it.
 
+`prisma db seed` is the one content path that does not call `touchContent()`. After a re-seed, request
+both download routes (`GET /api/cv/designed` and `GET /api/cv/ats`) or press **Regenerate now** so the
+cached PDFs and the recorded sizes on `/cv` reflect the new content before the first visitor arrives.
+
 ## Endpoints
 
 | Endpoint | Result |
@@ -130,3 +134,12 @@ value is automatically:
 - available to both generators
 
 Add a field there and in the two generators; there is no third place to update.
+
+## Curated selected projects
+
+Both variants print only projects flagged `cvSelected` — the designed sheet takes up to 8 of them, and
+the ATS resume prints the same set followed by `Full portfolio and case studies: {websiteUrl}`. The
+flag lives on `Project` (migration `20261227130000_project_cv_selected`), is seeded from
+`SeedProject.cvSelected`, and is editable at `/admin/projects/<id>` → Publishing → *Show on CV / resume*.
+`getCvSource()` sorts selected projects first and projects only the CV fields, so demo-credential
+edits never change the CV source hash.

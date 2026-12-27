@@ -177,6 +177,10 @@ Where to update:
 5. API: `/api/v1/projects` (list) and `/api/v1/projects/[slug]` (detail) include the new fields via
    `ProjectDto` in `src/lib/queries.ts`. The mobile app reads them without a server change.
 6. Never put credentials inside the markdown `body` — the UI card owns them.
+7. CV curation + attribution: set `cvSelected: true` when the project belongs in the Selected Projects
+   section both CV PDFs print (up to 8); use the canonical client string
+   (`People's Poultry & Hatchery Limited`); add its row to `docs/PROJECT_ATTRIBUTION_MATRIX.md`; and
+   after seeding on the VPS regenerate the PDFs by requesting `/api/cv/designed` and `/api/cv/ats`.
 
 ---
 

@@ -1,6 +1,6 @@
 # Project attribution matrix
 
-How each of the 32 portfolio projects is attributed to an employer, a client, or independent work.
+How each of the 35 portfolio projects is attributed to an employer, a client, or independent work.
 
 **Method.** Attribution is decided from the strongest available signal, in this order:
 
@@ -75,6 +75,9 @@ the repository that backs the project.
 | 30 | `scm-data-migration` | People's Poultry & Hatchery Limited | 2026-02-22 → 2026-11-21 | worked inside `Backend_Supply_Chain_Management` | Same repository and period as the SCM platform's personal commits | derived |
 | 31 | `zkteco-attendance` | People's Poultry & Hatchery Limited | 2026-06-17 → present | `zkteco-Automation-management-PPHL` 2026-06-17 → 2026-11-21 (605) | PPHL engineering group + 605 commits as sole author; live at `device.pphl.online` | verified |
 | 32 | `gazi-portfolio-companion-app` | Independent | 2026-10-15 → present | `gazi-portfolio-app` 2026-10-15 → 2026-11-21 (19) | Own product | verified |
+| 33 | `weighhub` | People's Poultry & Hatchery Limited | 2025-06-27 → present | `PPHL-ERP/PeoplesWeightScale` + `PPHL-ERP/Weight_Scale_App` (see #20); local VPS copy `weighhub` | Web build of the PPHL weighbridge platform whose upstream repos live in the PPHL-ERP org | derived |
+| 34 | `khamari` | People's Poultry & Hatchery Limited | 2026 → present | `ciphercall/khamari` + `PPHL-ERP/khamari-project-APP-web` | Web repo sits in the PPHL-ERP org (backend repo is personal — org ownership decides); inside the current PPHL role window | derived |
+| 35 | `transport` | People's Poultry & Hatchery Limited | 2026 → present | `PPHL-ERP/PeoplesTransportLaravel` + `Tanvirshibli/pphlTransportReact` | Laravel repo in the PPHL-ERP org; generalized VPS copy `transport` built 2026-12-26; inside the current PPHL role window | derived |
 
 ## Attribution corrections against the previous seed data
 
@@ -90,6 +93,8 @@ These are the rows the evidence moved. Each is now visible on the site through t
 | `employee-attendance-app` | role "Senior Software Developer" | role "Project Manager" | Personal commits begin 2026-03-10, inside the Project Manager window |
 | `pphl-supply-chain` | role "Senior Software Developer" | role "Project Manager" | Personal commits begin 2026-02-22, inside the Project Manager window |
 | `pphl-accounts-erp` | role null emphasis | role "Project Manager" | The PARENT engagement is the PM role; the Accounts ERP is project work inside it |
+| `khamari` | client `null` (Independent) | **People's Poultry & Hatchery Limited**, 2026 → present | The web repo lives in the `PPHL-ERP` org (`khamari-project-APP-web`), so the backend in `ciphercall/khamari` does not make it independent |
+| `transport` | client "Peoples Poultry & Hatchery Ltd." | **People's Poultry & Hatchery Limited**, 2026 → present | Canonical employer string matching the experience timeline; `PPHL-ERP/PeoplesTransportLaravel` is the org repo |
 | `weight-scale-connector` | role "Senior Software Developer" | role "Project Manager" | Personal commits begin 2025-06-27, inside the PM window |
 | `scada-ems` | client "Syscon Engineering Limited" | client null (Independent) | The backing repo is personal and 2026; Syscon closed 2023-12-01 |
 | `nuvista-inspection` | client "Nuvista" | client null (Independent) | No organisation repo, no timeline row; kept off the employer record |

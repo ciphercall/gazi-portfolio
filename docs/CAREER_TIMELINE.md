@@ -82,8 +82,8 @@ The tenure figure is derived, never typed:
 The landing-page stat and the experience-page stat therefore read **`9.5+`** — as of 16 November 2026
 the elapsed tenure is 9.63 years, floored to 9.5 — and switch to **`10+`** on 1 April 2027, the
 365.25-day 10-year mark from 2017-04-01. Nothing in the copy needs editing when that happens: only
-the prose in `PROFILE` is written by hand, and it currently says "9.5 years" in the subheadline,
-summary and SEO description.
+the prose in `PROFILE` is written by hand, and it currently says "9.5+ years" in the headline
+("9.5+ Yrs"), subheadline, summary and SEO description.
 
 Adding row #4 does not move the earliest start, so the tenure figure is unchanged.
 
