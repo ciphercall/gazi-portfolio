@@ -349,6 +349,8 @@ export interface CvProject {
   techStack: string[];
   featured: boolean;
   cvSelected: boolean;
+  liveUrl: string | null;
+  liveDemo: boolean;
 }
 
 export interface CvSource {
@@ -445,6 +447,8 @@ export async function getCvSource(): Promise<CvSource> {
         techStack: project.techStack,
         featured: project.featured,
         cvSelected: project.cvSelected,
+        liveUrl: project.liveUrl,
+        liveDemo: project.demoAccess === "AVAILABLE",
       })),
   };
 }

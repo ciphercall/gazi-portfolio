@@ -138,7 +138,7 @@ export const PROFILE: SeedProfile = {
   email: "ciphercall@gmail.com",
   phone: "+8801710272659",
   whatsapp: "+8801710272659",
-  linkedinUrl: "https://www.linkedin.com/in/gazi-apu-12a16ba6",
+  linkedinUrl: "https://www.linkedin.com/in/ciphercall",
   githubUrl: "https://github.com/ciphercall",
   facebookUrl: "https://facebook.com/apufirestl",
   messengerUsername: "apufirestl",

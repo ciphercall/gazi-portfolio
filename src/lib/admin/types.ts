@@ -260,6 +260,7 @@ export interface ProfileInput {
 export interface CvSettingsInput {
   designedPhoto: boolean;
   atsPhoto: boolean;
+  showHighlights: boolean;
 }
 
 export interface EducationInput {

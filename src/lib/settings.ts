@@ -16,6 +16,7 @@ import { prisma } from "@/lib/db";
 export const CV_SETTING_KEYS = {
   designedPhoto: "cv.designed.includePhoto",
   atsPhoto: "cv.ats.includePhoto",
+  showHighlights: "cv.showHighlights",
 } as const;
 
 export interface CvSettings {
@@ -26,11 +27,14 @@ export interface CvSettings {
    * and many markets treat a photo as noise, so it is opt-in rather than assumed.
    */
   atsPhoto: boolean;
+  /** Show the Portfolio & Live Demos highlight block at the top of both CVs. */
+  showHighlights: boolean;
 }
 
 export const CV_SETTINGS_DEFAULTS: CvSettings = {
   designedPhoto: true,
   atsPhoto: false,
+  showHighlights: true,
 };
 
 function parseBoolean(value: string | undefined, fallback: boolean): boolean {
@@ -52,14 +56,19 @@ export async function getCvSettings(): Promise<CvSettings> {
       CV_SETTINGS_DEFAULTS.designedPhoto,
     ),
     atsPhoto: parseBoolean(stored.get(CV_SETTING_KEYS.atsPhoto), CV_SETTINGS_DEFAULTS.atsPhoto),
+    showHighlights: parseBoolean(
+      stored.get(CV_SETTING_KEYS.showHighlights),
+      CV_SETTINGS_DEFAULTS.showHighlights,
+    ),
   };
 }
 
-/** Upsert both keys. Returns what was written, so callers can echo the new state. */
+/** Upsert all keys. Returns what was written, so callers can echo the new state. */
 export async function setCvSettings(next: CvSettings): Promise<CvSettings> {
   const entries: [string, boolean][] = [
     [CV_SETTING_KEYS.designedPhoto, next.designedPhoto],
     [CV_SETTING_KEYS.atsPhoto, next.atsPhoto],
+    [CV_SETTING_KEYS.showHighlights, next.showHighlights],
   ];
 
   await prisma.$transaction(
