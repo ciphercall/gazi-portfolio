@@ -39,6 +39,10 @@
   --cv-teal: #0f766e;
   --cv-cyan: #0e7490;
   --cv-violet: #5b21b6;
+  --cv-icon-teal: #62b3a9;
+  --cv-icon-cyan: #5eb0c8;
+  --cv-icon-violet: #9285cf;
+  --cv-icon-rose: #cf9ab8;
   --cv-teal-soft: rgba(15, 118, 110, 0.08);
   --cv-cyan-soft: rgba(14, 116, 144, 0.07);
   --cv-violet-soft: rgba(91, 33, 182, 0.06);
@@ -157,16 +161,16 @@
   }
 }
 
-/* ------------------------------------------ light industry glyph decoration --- */
+/* --------------------------------------- light IT icon backdrop (outline) --- */
 
 /*
- * `CvBackdrop.tsx` draws the eight site industry silhouettes as thin outline
- * polylines. The paginator clones that layer into each sheet, so every page
- * carries the same very faint watermark: outline-only, low opacity, pale accent
- * colours — a rectangle of chemistry, a database cylinder, a code bracket, a
- * monitor, a cloud, a shield, a chip and a phone. They sit behind the content
- * and never carry information; grayscale printing turns them into light gray
- * hairlines.
+ * `CvBackdrop.tsx` inlines the site's real industry icons (Lucide outline SVGs
+ * at public/icons/field — database, code, monitor, chip, cloud, shield,
+ * document and phone; ISC licence) as vector artwork. The paginator clones
+ * this layer into every sheet. Strokes are pale pastel at modest opacity: clear
+ * enough to recognise on screen, yet only light-gray hairlines when printed in
+ * black and white — outline-only, no fills, no dark slabs. Icons stay behind
+ * the content and never carry information.
  */
 .cv-backdrop {
   position: absolute;
@@ -183,88 +187,88 @@
 
 .cv-shape {
   position: absolute;
-  color: var(--cv-teal);
-  opacity: 0.15;
+  height: auto;
+  color: var(--cv-icon-teal);
+  opacity: 0.34;
 }
 
-.cv-shape polyline {
+.cv-shape :where(path, rect, ellipse, line, circle, polyline, polygon) {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .cv-shape-1 {
-  top: 5mm;
-  right: -7mm;
-  width: 60mm;
-  color: var(--cv-teal);
-  opacity: 0.14;
-  transform: rotate(-8deg);
-}
-
-.cv-shape-2 {
-  bottom: 6mm;
-  left: -6mm;
-  width: 56mm;
-  color: var(--cv-violet);
-  opacity: 0.12;
-  transform: rotate(7deg);
-}
-
-.cv-shape-3 {
-  top: 64mm;
-  left: -17mm;
-  width: 50mm;
-  color: var(--cv-cyan);
-  opacity: 0.1;
+  top: 4mm;
+  right: -6mm;
+  width: 54mm;
+  color: var(--cv-icon-teal);
+  opacity: 0.34;
   transform: rotate(-6deg);
 }
 
+.cv-shape-2 {
+  bottom: 5mm;
+  left: -5mm;
+  width: 48mm;
+  color: var(--cv-icon-violet);
+  opacity: 0.32;
+  transform: rotate(6deg);
+}
+
+.cv-shape-3 {
+  top: 62mm;
+  left: -12mm;
+  width: 44mm;
+  color: var(--cv-icon-cyan);
+  opacity: 0.34;
+  transform: rotate(-5deg);
+}
+
 .cv-shape-4 {
-  top: 134mm;
-  right: -11mm;
-  width: 46mm;
-  color: var(--cv-teal);
-  opacity: 0.12;
-  transform: rotate(10deg);
+  top: 138mm;
+  right: -8mm;
+  width: 40mm;
+  color: var(--cv-icon-teal);
+  opacity: 0.32;
+  transform: rotate(8deg);
 }
 
 .cv-shape-5 {
-  bottom: 34mm;
-  right: -4mm;
-  width: 44mm;
-  color: var(--cv-cyan);
-  opacity: 0.1;
+  bottom: 36mm;
+  right: -3mm;
+  width: 42mm;
+  color: var(--cv-icon-cyan);
+  opacity: 0.3;
   transform: rotate(-4deg);
 }
 
 .cv-shape-6 {
-  top: 190mm;
-  left: -3mm;
-  width: 38mm;
-  color: var(--cv-violet);
-  opacity: 0.1;
-  transform: rotate(5deg);
+  top: 192mm;
+  left: -2mm;
+  width: 36mm;
+  color: var(--cv-icon-violet);
+  opacity: 0.3;
+  transform: rotate(4deg);
 }
 
 .cv-shape-7 {
-  top: 22mm;
-  left: 76mm;
+  top: 20mm;
+  left: 78mm;
   width: 30mm;
-  color: var(--cv-violet);
-  opacity: 0.07;
-  transform: rotate(8deg);
+  color: var(--cv-icon-rose);
+  opacity: 0.28;
+  transform: rotate(6deg);
 }
 
 .cv-shape-8 {
   bottom: 10mm;
-  right: 74mm;
+  right: 78mm;
   width: 30mm;
-  color: var(--cv-cyan);
-  opacity: 0.07;
-  transform: rotate(-8deg);
+  color: var(--cv-icon-cyan);
+  opacity: 0.28;
+  transform: rotate(-6deg);
 }
 
 /* ------------------------------------------------------------- header band --- */
