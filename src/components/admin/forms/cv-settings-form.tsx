@@ -9,7 +9,7 @@ import { useAdminSubmit } from "@/components/admin/use-admin-submit";
 import { saveCvSettings } from "@/lib/admin/actions/cv";
 
 /**
- * The two decisions that change the documents rather than the content.
+ * The three decisions that change the documents rather than the content.
  *
  * The ATS switch is off by default and stays behind a warning, because a photo
  * is the one thing most applicant-tracking systems are explicitly told to
@@ -19,20 +19,23 @@ import { saveCvSettings } from "@/lib/admin/actions/cv";
 export function CvSettingsForm({
   initialDesignedPhoto,
   initialAtsPhoto,
+  initialShowHighlights,
   hasAvatar,
 }: {
   initialDesignedPhoto: boolean;
   initialAtsPhoto: boolean;
+  initialShowHighlights: boolean;
   hasAvatar: boolean;
 }) {
   const [designedPhoto, setDesignedPhoto] = useState(initialDesignedPhoto);
   const [atsPhoto, setAtsPhoto] = useState(initialAtsPhoto);
+  const [showHighlights, setShowHighlights] = useState(initialShowHighlights);
 
   const { submit, pending, formError } = useAdminSubmit(saveCvSettings);
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    submit({ designedPhoto, atsPhoto });
+    submit({ designedPhoto, atsPhoto, showHighlights });
   };
 
   return (
@@ -65,6 +68,15 @@ export function CvSettingsForm({
         checked={atsPhoto}
         onChange={setAtsPhoto}
         onLabel="Printed"
+        offLabel="Hidden"
+      />
+
+      <ToggleField
+        label="Portfolio & live-demo highlight block"
+        hint="Highlights the portfolio web app, GitHub and LinkedIn at the top of both CVs, with a note that live demos and super-admin demo credentials live on the case-study pages."
+        checked={showHighlights}
+        onChange={setShowHighlights}
+        onLabel="Shown"
         offLabel="Hidden"
       />
 

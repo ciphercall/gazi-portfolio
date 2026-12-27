@@ -231,6 +231,7 @@ export type ParsedProfile = z.infer<typeof profileSchema>;
 export const cvSettingsSchema = z.object({
   designedPhoto: z.boolean(),
   atsPhoto: z.boolean(),
+  showHighlights: z.boolean().default(true),
 });
 
 export type ParsedCvSettings = z.infer<typeof cvSettingsSchema>;

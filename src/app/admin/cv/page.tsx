@@ -33,13 +33,13 @@ const VARIANTS: VariantView[] = [
     kind: "CV_DESIGNED",
     slug: CV_SLUGS.CV_DESIGNED,
     label: "Designed edition",
-    blurb: "Chromium print of /render/cv/designed — the colour document.",
+    blurb: "Chromium print of /render/cv/designed — the light, print-friendly document.",
   },
   {
     kind: "CV_ATS",
     slug: CV_SLUGS.CV_ATS,
     label: "ATS edition",
-    blurb: "@react-pdf/renderer, Helvetica, one column of real text.",
+    blurb: "@react-pdf/renderer, Helvetica, one column of real text with a clearer visual hierarchy.",
   },
 ];
 
@@ -145,19 +145,23 @@ export default async function AdminCvPage() {
       <section className="glass mt-8 p-6">
         <h2 className="text-xl font-semibold text-ink">Document settings</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-          These switches are part of the content fingerprint, so saving re-renders both PDFs. The
-          layout itself is measured at print time: entries flow into as many A4 sheets as the
-          content needs, and each sheet is filled before a new one starts.
+          These switches are part of the content fingerprint, so saving re-renders both PDFs. Both
+          documents use the light, print-friendly layout; the highlight switch adds the Portfolio
+          &amp; Live Demos callout to the top of each. The layout itself is measured at print time:
+          entries flow into as many A4 sheets as the content needs, and each sheet is filled before
+          a new one starts.
         </p>
         <p className="mt-2 text-xs text-muted">
           Portrait: {profile?.avatarPath ? "uploaded" : "not uploaded"} · designed{" "}
           {cvSettings.designedPhoto ? "prints it" : "omits it"} · ATS{" "}
-          {cvSettings.atsPhoto ? "prints it" : "omits it"}.
+          {cvSettings.atsPhoto ? "prints it" : "omits it"} · highlights{" "}
+          {cvSettings.showHighlights ? "shown" : "hidden"}.
         </p>
         <div className="mt-5">
           <CvSettingsForm
             initialDesignedPhoto={cvSettings.designedPhoto}
             initialAtsPhoto={cvSettings.atsPhoto}
+            initialShowHighlights={cvSettings.showHighlights}
             hasAvatar={Boolean(profile?.avatarPath)}
           />
         </div>

@@ -17,12 +17,14 @@ export async function GET() {
       const settings = await getCvSettings();
 
       return {
-        designed: { photo: settings.designedPhoto },
-        ats: { photo: settings.atsPhoto },
+        designed: { photo: settings.designedPhoto, highlights: settings.showHighlights },
+        ats: { photo: settings.atsPhoto, highlights: settings.showHighlights },
         notes: {
-          designed: "Colour A4 sheets, page-filled at print time, with a portrait in the header band.",
+          designed: `Light, printer-friendly A4 sheets with pale tech shapes, page-filled at print time${
+            settings.designedPhoto ? ", with a portrait in the header band." : "."
+          }`,
           ats: settings.atsPhoto
-            ? "Single column, no tables and no graphics; the profile photo is enabled."
+            ? "Single column, no tables; the optional profile photo is switched on."
             : "Single column, no tables, no graphics and no images for reliable parsing.",
         },
       };
