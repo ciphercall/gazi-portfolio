@@ -184,6 +184,7 @@ export const projectSchema = z.object({
   demoEmail: optionalText(200),
   demoPassword: optionalText(200),
   demoNote: optionalText(1000),
+  cvSelected: z.boolean().default(false),
   techStack: stringList(40),
   coverPath: optionalText(500),
   featured: z.boolean().default(false),

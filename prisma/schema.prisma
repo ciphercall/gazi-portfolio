@@ -210,6 +210,7 @@ model Project {
   techStack   String[]
   coverPath   String?
   featured    Boolean @default(false)
+  cvSelected  Boolean @default(false)
   order       Int     @default(0)
   isPublished Boolean @default(true)
   shareText   String  @db.Text @default("")

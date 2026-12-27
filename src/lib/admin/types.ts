@@ -107,6 +107,7 @@ export interface ProjectRow {
   techStack: string[];
   coverPath: string | null;
   featured: boolean;
+  cvSelected: boolean;
   order: number;
   isPublished: boolean;
   shareText: string;
@@ -227,6 +228,7 @@ export interface ProjectInput {
   techStack: string[];
   coverPath: string | null;
   featured: boolean;
+  cvSelected: boolean;
   order: number;
   isPublished: boolean;
   shareText: string;
