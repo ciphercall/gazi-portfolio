@@ -102,9 +102,9 @@ or the DB. Known accounts (as of 2026-12-26):
 | `hvac-bms` | https://hvac-bms.ciphercall.dev | `admin@bms.local` | `Admin123!` | superadmin | Mongo users collection |
 | `weighhub` | https://weighhub.ciphercall.dev | `admin@demo.local` | `Demo@12345` | Demo Admin | seeded by `DemoDataSeeder` |
 | `khamari` | https://khamari.ciphercall.dev | `owner@example.test` | `Demo@12345` | Owner | `DEMO_OWNER_PASSWORD` |
+| `transport` | https://transport.ciphercall.dev | `demo.admin@transport.local` | `Demo@12345` | Super Admin | VPS copy created 2026-12-26 (`ciphercall/transport`); seeded by `DemoAdminSeeder`; login `POST /api/v2/a/login` |
 | `dropshipbd` | https://dropship.ciphercall.dev | `admin@dropship.test` | `admin12345` | Super Admin | admin at `/admin/` |
 | `ai-invoice` | https://invoice.ciphercall.dev | `admin@demo.local` | `password` | Admin | API + frontend |
-| `transport` | https://transport.ciphercall.dev | (set when the VPS copy is created) | | Super Admin | see §8 |
 | `dxg-agency` | https://dxg-agency.ciphercall.dev | — | — | — | static marketing site, no login: deploy + case study, but no credential card (see below) |
 | `swop` | https://swop.ciphercall.dev | — | — | — | Privy-gated login, third-party keys blank → no usable demo login → `ON_REQUEST` |
 
